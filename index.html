@@ -208,7 +208,7 @@ def save_brain(brain):
 
 <script>
 (function(){
-  var STRIPE_LINK=""; /* paste your Stripe Payment Link here */
+  var STRIPE_LINK="https://buy.stripe.com/00weVdfpibrE8YH93h2wU0N"; /* paste your Stripe Payment Link here */
   Array.prototype.forEach.call(document.querySelectorAll(".buy"),function(a){a.href=STRIPE_LINK||"mailto:nile@nilegreen.dev?subject=Making%20AI%20Agents%20101";});
   var KEY="agent101", LIM=5, NEED=3, CD=3, signal=false, brain={step:0,history:[],cooldown:0,log:[]};
   try{var s=localStorage.getItem(KEY); if(s){var b=JSON.parse(s); if(b&&Array.isArray(b.history)) brain=Object.assign(brain,b);}}catch(e){}
