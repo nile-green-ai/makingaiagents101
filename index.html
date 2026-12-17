@@ -100,7 +100,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);f
 
 <section id="demo">
   <h2>Watch the agent you’ll build</h2>
-  <p class="lead">This is the book’s agent, running in your browser. Turn the signal on. It needs three positive readings out of its last five before it acts, then it cools down. Reload the page and it picks up where it left off.</p>
+  <p class="lead">This is a browser version of the book’s agent, running in your browser. Turn the signal on. It needs the signal on now and three positive readings out of its last five before it acts, then it cools down. Reload the page and it picks up where it left off.</p>
   <div class="panel">
     <div class="cycle" id="cycle"><span>sense</span><span>update state</span><span>regulate</span><span>act</span><span>save</span><span>wait</span></div>
     <div class="mono" style="font-size:13px;color:var(--muted)">Memory: last 5 readings</div>
@@ -121,7 +121,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);f
 
 <section id="sample">
   <h2>Free sample: a brain that survives restarts</h2>
-  <p class="lead">From Chapter 2. This is the whole trick behind a persistent agent: load saved state when it starts, and save it safely after every step. The book walks through every line.</p>
+  <p class="lead">From the included agent.py. This is the whole trick behind a persistent agent: load saved state when it starts, and save it safely after every step. The book explains how it works.</p>
   <pre class="code">def load_brain():
     """Load saved state, or create a fresh starting state."""
     if os.path.exists(BRAIN_FILE):
@@ -157,13 +157,13 @@ def save_brain(brain):
 <section>
   <h2>What’s inside</h2>
   <ol class="ch">
-    <li><b>Why wrappers aren’t agents</b><span>What actually separates a continuously operating agent from a prompt-and-response script.</span></li>
-    <li><b>Giving your agent a brain that survives restarts</b><span>Save and reload state with a safe write, then stop it and run it again.</span></li>
-    <li><b>Teaching the agent to sense its world</b><span>A first sensor that needs no hardware, API key or internet.</span></li>
+    <li><b>Why wrappers aren’t the whole story</b><span>What happens between requests, and the basic operating cycle.</span></li>
+    <li><b>Giving the agent memory that survives restarts</b><span>What gets saved, how it is saved safely, and what persistence does and doesn’t mean.</span></li>
+    <li><b>Teaching the agent to sense its environment</b><span>A first sensor that needs no hardware, API key or internet.</span></li>
     <li><b>Memory, thresholds, and self-control</b><span>Bounded memory, a confirmation rule and a cooldown, plus a logged action you can inspect.</span></li>
     <li><b>Where to go next</b><span>Swap the sensor, change the action, and add a language model later without giving up control.</span></li>
   </ol>
-  <p class="note">Two appendices include the complete agent.py and a run-and-troubleshoot guide.</p>
+  <p class="note">The complete agent.py comes as a separate file. The PDF explains it and includes a run-and-troubleshoot guide; the code is not printed in the book.</p>
 </section>
 
 <section>
@@ -193,8 +193,8 @@ def save_brain(brain):
 
 <section id="get">
   <h2>Get the book</h2>
-  <div class="price"><div><b class="big">$6.99</b><span>PDF download</span></div>
-  <ul><li>The complete 5-chapter guide</li><li>The full agent.py, ready to run</li><li>Python 3.8+, nothing else to install</li></ul>
+  <div class="price"><div><b class="big">$6.99</b><span>PDF + Python file</span></div>
+  <ul><li>The 5-chapter PDF guide (9 pages)</li><li>agent.py, a separate ready-to-run file</li><li>Python 3.8+, nothing else to install</li></ul>
   <a class="btn buy" href="#">Buy now</a></div>
   <p class="note">Secure checkout by Stripe. Questions before you buy? <a href="mailto:nile@nilegreen.dev">nile@nilegreen.dev</a></p>
 </section>
@@ -228,7 +228,7 @@ def save_brain(brain):
     brain.step++; brain.history.push(signal?1:0); brain.history=brain.history.slice(-LIM);
     var act="OBSERVE", sum=brain.history.reduce(function(x,y){return x+y},0);
     if(brain.cooldown>0){brain.cooldown--;act="WAIT (cooldown)";}
-    else if(sum>=NEED){brain.log.push(new Date().toISOString().slice(0,19)+"Z | Step "+brain.step+" | Signal confirmed");brain.cooldown=CD;act="ACT (trigger confirmed)";}
+    else if(signal&&sum>=NEED){brain.log.push(new Date().toISOString().slice(0,19)+"Z | Step "+brain.step+" | Signal confirmed");brain.cooldown=CD;act="ACT (trigger confirmed)";}
     save(); render(act); flash();
   }
   $("sig").onclick=function(){signal=!signal;this.textContent=signal?"Delete signal.txt":"Create signal.txt";this.setAttribute("aria-pressed",signal);};
